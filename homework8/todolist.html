@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leyla's Todo List</title>
+    <link rel="stylesheet" href="todolist.css">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        .todo-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 { color: #333; text-align: center; }
+
+        .input-group { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 20px; 
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+        }
+
+        #add-btn {
+            background-color: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        ul { list-style: none; padding: 0; }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .task-text { cursor: pointer; flex-grow: 1; }
+
+        /* The class for clicking to complete */
+        .completed {
+            text-decoration: line-through;
+            color: #b2bec3;
+        }
+
+        .delete-btn {
+            background: #ff7675;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .stats {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #636e72;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo-card">
+        <h1>Task Planner</h1>
+        
+        <div class="input-group">
+            <input type="text" id="task-input" placeholder="Type a task...">
+            <button id="add-btn">Add</button>
+        </div>
+
+        <ul id="task-list"></ul>
+
+        <div class="stats">
+            Total: <span id="total-count">0</span> | 
+            Completed: <span id="completed-count">0</span>
+        </div>
+    </div>
+
+    <script>
+        const taskInput = document.getElementById('task-input');
+        const addBtn = document.getElementById('add-btn');
+        const taskList = document.getElementById('task-list');
+        const totalDisplay = document.getElementById('total-count');
+        const completedDisplay = document.getElementById('completed-count');
+
+        let tasks = [];
+
+        // Add Task Logic
+        addBtn.addEventListener('click', () => {
+            const text = taskInput.value.trim();
+
+            if (text === "") {
+                console.warn("Empty input detected"); // Log 1
+                alert("Please enter a task!");
+                return;
+            }
+
+            const newTask = { id: Date.now(), text: text, completed: false };
+            tasks.push(newTask);
+            
+            console.log("Task added:", text); // Log 2
+            taskInput.value = "";
+            render();
+        });
+
+        // Delete Task Logic
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            console.log("Task deleted. Remaining:", tasks.length); // Log 3
+            render();
+        }
+
+        // Render the list to the screen
+        function render() {
+            taskList.innerHTML = "";
+            
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                
+                li.innerHTML = `
+                    <span class="task-text ${task.completed ? 'completed' : ''}">${task.text}</span>
+                    <button class="delete-btn">Delete</button>
+                `;
+
+                // Mark as complete when clicking the text
+                li.querySelector('.task-text').addEventListener('click', () => {
+                    task.completed = !task.completed;
+                    render();
+                });
+
+                // Delete when clicking button
+                li.querySelector('.delete-btn').addEventListener('click', () => {
+                    deleteTask(task.id);
+                });
+
+                taskList.appendChild(li);
+            });
+
+            // Update stats
+            totalDisplay.innerText = tasks.length;
+            completedDisplay.innerText = tasks.filter(t => t.completed).length;
+        }
+    </script>
+</body>
+</html>

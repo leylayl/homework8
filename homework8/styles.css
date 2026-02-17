@@ -1,0 +1,334 @@
+/* --- 1. Variables (The Brains) --- */
+:root {
+    /* Dark Theme (Default) */
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --header-bg: rgba(15, 23, 42, 0.9);
+    --text-color: #f1f5f9;
+    --accent: #38bdf8; /* Neon Blue */
+    --spacing: 24px;
+    --transition-speed: 0.4s;
+}
+
+/* Feature 1: Light Theme Variables (Triggered by JS) */
+body.light-theme {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --header-bg: rgba(248, 250, 252, 0.9);
+    --text-color: #0f172a;
+    --accent: #0284c7; /* Deeper blue for contrast */
+}
+
+/* --- 2. Universal Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Feature 2: Smooth Scrolling */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    /* This makes the theme switch look smooth, not jumpy */
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* --- 3. Navigation --- */
+header {
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+    transition: background-color var(--transition-speed);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+nav ul { display: flex; list-style: none; align-items: center; }
+nav ul li { margin-left: 30px; }
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+nav ul li a:hover { color: var(--accent); }
+
+/* Theme Toggle Button Style */
+#theme-toggle {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.3s;
+}
+#theme-toggle:hover { transform: scale(1.05); }
+
+/* --- 4. Hero & Typewriter --- */
+.hero { text-align: center; padding: 150px 20px 100px; }
+.highlight { color: var(--accent); }
+#typing-text {
+    font-size: 1.4rem;
+    height: 1.6em; 
+    font-weight: 300;
+    margin-top: 10px;
+}
+
+/* --- 5. Project Grid --- */
+section { max-width: 1100px; margin: 80px auto; padding: 0 20px; }
+.section-title { font-size: 2.5rem; text-align: center; margin-bottom: 40px; }
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.project-card {
+    background: var(--card-bg);
+    padding: var(--spacing);
+    border-radius: 16px;
+    border: 1px solid rgba(128, 128, 128, 0.1);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s;
+}
+
+/* Added shadow to cards in light mode for "depth" */
+body.light-theme .project-card {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+}
+
+/* --- 6. Animated Skill Bars --- */
+.skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.skill-item {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.progress-bar {
+    background: #334155; /* Fixed dark track */
+    height: 10px;
+    width: 100%;
+    border-radius: 5px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+body.light-theme .progress-bar {
+    background: #e2e8f0; /* Light gray track for light mode */
+}
+
+.progress {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    width: 0; /* JS will change this to 70%, 80%, etc. */
+    transition: width 1.5s cubic-bezier(0.1, 0.42, 0.41, 1);
+}
+
+/* --- 7. Footer --- */
+footer {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(0,0,0,0.05);
+}
+/* --- 1. Variables (The Brains) --- */
+:root {
+    /* Dark Theme (Default) */
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --header-bg: rgba(15, 23, 42, 0.9);
+    --text-color: #f1f5f9;
+    --accent: #38bdf8; /* Neon Blue */
+    --spacing: 24px;
+    --transition-speed: 0.4s;
+}
+
+/* Feature 1: Light Theme Variables (Triggered by JS) */
+body.light-theme {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --header-bg: rgba(248, 250, 252, 0.9);
+    --text-color: #0f172a;
+    --accent: #0284c7; /* Deeper blue for contrast */
+}
+
+/* --- 2. Universal Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Feature 2: Smooth Scrolling */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    /* This makes the theme switch look smooth, not jumpy */
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* --- 3. Navigation --- */
+header {
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+    transition: background-color var(--transition-speed);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+nav ul { display: flex; list-style: none; align-items: center; }
+nav ul li { margin-left: 30px; }
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+nav ul li a:hover { color: var(--accent); }
+
+/* Theme Toggle Button Style */
+#theme-toggle {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.3s;
+}
+#theme-toggle:hover { transform: scale(1.05); }
+
+/* --- 4. Hero & Typewriter --- */
+.hero { text-align: center; padding: 150px 20px 100px; }
+.highlight { color: var(--accent); }
+#typing-text {
+    font-size: 1.4rem;
+    height: 1.6em; 
+    font-weight: 300;
+    margin-top: 10px;
+}
+
+/* --- 5. Project Grid --- */
+section { max-width: 1100px; margin: 80px auto; padding: 0 20px; }
+.section-title { font-size: 2.5rem; text-align: center; margin-bottom: 40px; }
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.project-card {
+    background: var(--card-bg);
+    padding: var(--spacing);
+    border-radius: 16px;
+    border: 1px solid rgba(128, 128, 128, 0.1);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s;
+}
+
+/* Added shadow to cards in light mode for "depth" */
+body.light-theme .project-card {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+}
+
+/* --- 6. Animated Skill Bars --- */
+.skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.skill-item {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.progress-bar {
+    background: #334155; /* Fixed dark track */
+    height: 10px;
+    width: 100%;
+    border-radius: 5px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+body.light-theme .progress-bar {
+    background: #e2e8f0; /* Light gray track for light mode */
+}
+
+.progress {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    width: 0; /* JS will change this to 70%, 80%, etc. */
+    transition: width 1.5s cubic-bezier(0.1, 0.42, 0.41, 1);
+}
+
+/* --- 7. Footer --- */
+footer {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(0,0,0,0.05);
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leyla's Fun Facts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            padding: 50px;
+        }
+        .fact-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: inline-block;
+            min-width: 300px;
+        }
+        .fact {
+            display: none; /* Initially hidden */
+            margin: 10px 0;
+            color: #333;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        #reveal-btn { background-color: #d4edda; }
+        #reset-btn { background-color: #f8d7da; }
+    </style>
+</head>
+<body>
+
+    <div class="fact-container">
+        <h1>Leyla</h1>
+
+        <div id="facts">
+            <p class="fact" id="fact-1">1. I don't like sushi.</p>
+            <p class="fact" id="fact-2">2. I'm the kind of person who loves procrastinating.</p>
+            <p class="fact" id="fact-3">3. I love making handmade gifts for my friends.</p>
+            <p class="fact" id="fact-4">4. I love watching American series.</p>
+            <p class="fact" id="fact-5">5. I am currently learning JavaScript!</p>
+        </div>
+
+        <p id="counter">Facts revealed: 0</p>
+        <p id="message" style="color: green;"></p>
+
+        <button id="reveal-btn">Reveal Fact</button>
+        <button id="reset-btn">Reset</button>
+    </div>
+
+    <script>
+        // Select elements
+        const revealBtn = document.getElementById('reveal-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const counterDisplay = document.getElementById('counter');
+        const statusMessage = document.getElementById('message');
+        
+        // Variable to track the current fact number
+        let currentFactNum = 0;
+        const totalFacts = 5;
+
+        // Reveal Logic
+        revealBtn.addEventListener('click', function() {
+            if (currentFactNum < totalFacts) {
+                currentFactNum++;
+                
+                // Show the specific fact using style.display
+                const factToShow = document.getElementById('fact-' + currentFactNum);
+                factToShow.style.display = 'block';
+                
+                // Update counter
+                counterDisplay.innerText = "Facts revealed: " + currentFactNum;
+            }
+
+            // Show final message
+            if (currentFactNum === totalFacts) {
+                statusMessage.innerText = "All facts revealed!";
+            }
+        });
+
+        // Reset Logic
+        resetBtn.addEventListener('click', function() {
+            // Reset counter and message
+            currentFactNum = 0;
+            counterDisplay.innerText = "Facts revealed: 0";
+            statusMessage.innerText = "";
+            
+            // Hide all facts using a loop
+            for (let i = 1; i <= totalFacts; i++) {
+                document.getElementById('fact-' + i).style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

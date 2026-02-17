@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leyla | Interactive Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme"> <header>
+        <nav>
+            <div class="logo">LEYLA.DEV</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><button id="theme-toggle" class="theme-btn">☀️ Light Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="about" class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm <span class="highlight">Leyla</span></h1>
+            <p id="typing-text" class="typewriter"></p> 
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Work</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-img lana-bg"></div>
+                <h3>Lana Del Rey Music Guide</h3>
+                <p>A stylized guide using advanced CSS layouts, vintage aesthetics, and external media integration.</p>
+                <div class="tags">
+                    <span class="tag">HTML</span> <span class="tag">CSS</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img quiz-bg"></div>
+                <h3>Interactive Quiz Game</h3>
+                <p>Testing user knowledge with real-time feedback and responsive logic.</p>
+                <div class="tags">
+                    <span class="tag">JavaScript</span> <span class="tag">UI Design</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img hobby-bg"></div>
+                <h3>Skill Tracker</h3>
+                <p>Organizing learning goals and milestones in a clean, structured interface.</p>
+                <div class="tags">
+                    <span class="tag">HTML5</span> <span class="tag">Planning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Tech Stack</h2>
+        <div class="skills-container">
+            <div class="skill-item">
+                <span>HTML5</span>
+                <div class="progress-bar"><span class="progress" style="width: 90%;"></span></div>
+            </div>
+            <div class="skill-item">
+                <span>CSS3</span>
+                <div class="progress-bar"><span class="progress" style="width: 85%;"></span></div>
+            </div>
+            <div class="skill-item">
+                <span>JavaScript</span>
+                <div class="progress-bar"><span class="progress" style="width: 70%;"></span></div>
+            </div>
+            <div class="skill-item">
+                <span>AI Collaboration</span>
+                <div class="progress-bar"><span class="progress" style="width: 95%;"></span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Get In Touch</h2>
+        <p>Looking for a creative developer for your next project?</p>
+        <div class="social-links">
+            <a href="mailto:leyla@email.com" class="btn">Email Me</a>
+        </div>
+        <p class="copyright">&copy; 2026 Developed by Leyla</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
